@@ -4,7 +4,6 @@ import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
-import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
@@ -15,9 +14,11 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.servlet.ModelAndView;
 
 import com.LibraryManagement.LibraryManagement.Model.BookItems;
+import com.LibraryManagement.LibraryManagement.Model.Books;
 import com.LibraryManagement.LibraryManagement.Model.Booksmenu;
 import com.LibraryManagement.LibraryManagement.Model.IssueBook;
 import com.LibraryManagement.LibraryManagement.Model.Login;
+import com.LibraryManagement.LibraryManagement.Model.Racks;
 import com.LibraryManagement.LibraryManagement.Model.StudentsData;
 import com.LibraryManagement.LibraryManagement.Service.HibernateService;
 import com.LibraryManagement.LibraryManagement.Service.LibraryManagementService;
@@ -33,7 +34,7 @@ public class LibraryController {
 	LibraryManagementService service;
 	
 	
-	
+    //-----------------Login--------------------------	
 
 	@PostMapping("/login")
 	public ModelAndView login(@ModelAttribute Login loginpage) {
@@ -47,15 +48,12 @@ public class LibraryController {
 	        return mv;
 	    }
 	}
+	
 
-
-	@PostMapping("/forward_password")
-	public ModelAndView forward_password(@ModelAttribute Login forward) {
-		int pass=service.forwardpasswordservice(forward);
-		return new ModelAndView("redirect:/Home.jsp");
-	}
 
 	
+    //-----------------ADD_Employee--------------------------	
+
 	@PostMapping("/add_employee")
 	public ModelAndView add_employee(@ModelAttribute Login singinpage){
 	 boolean status=service.signinService(singinpage);
@@ -66,27 +64,39 @@ public class LibraryController {
 		 mv.addObject("error","Invalid Employee Data");
 		 return mv;
 	 }
-
 		
 	}
 	
+	
+    //-----------------Forward_Password--------------------------	
+
+	@PostMapping("/forward_password")
+	public ModelAndView forward_password(@ModelAttribute Login forward) {
+		//int pass=service.forwardpasswordservice(forward);
+		return new ModelAndView("redirect:/Home.jsp");
+	}
+
+	
+    //-----------------ADD_Student--------------------------	
+
 	@PostMapping("/add_student")
 	public String add_student(@ModelAttribute StudentsData studata){
 	  int data	= service.addStudentDataService(studata);
 	  if(data>0) {
-		  return " Add The Student Data successfully";
+		  return " Added The Student Data successfully";
 	  }
 	  return "Invalid Student Data";
 		
 		
 	}
 	
-	
+    //----------------Remove_Student--------------------------	
+
 	@PostMapping("/remove_student")
 	public String remove_student(@ModelAttribute StudentsData studata){
 	  int data	= service.removeStudentDataService(studata);
 	  if(data>0) {
-		  return " remove_student The Student Data successfully";
+		  return " Removed The "+studata.getStudent_Name() + "   Data Successfully";
 	  }
 	  return "Invalid Student Data";
 		
@@ -98,16 +108,19 @@ public class LibraryController {
 	
 	
 	
-	
+    //-----------------ADD_Book--------------------------	
+
 	@PostMapping("/add-book")
 	public ResponseEntity<String> addbook(@ModelAttribute BookItems book) {
 		
         boolean added = service.addBookservice(book);
-        return added ? ResponseEntity.ok("Book added successfully") : ResponseEntity.badRequest().body("Invalid category");
+        return added ? ResponseEntity.ok( book.getBook_Name()+" Book added Successfully") : ResponseEntity.badRequest().body("Invalid category");
 		
 		
 	}
 	
+    //-----------------Issue_Book--------------------------	
+
 	@PostMapping("/issue-book")
     public ResponseEntity<String> issueBook(@ModelAttribute IssueBook ibook) {
         String msg = service.issuebook(ibook);
@@ -115,6 +128,22 @@ public class LibraryController {
 	
 		
 	}
+	    
+	@GetMapping("/issue_book_details")
+	public ModelAndView issue_book_details() {
+		List<Books> book = service.issuebookdetailservice();
+	    ModelAndView mv = new ModelAndView("Issuebook");
+	    mv.addObject("book", book);
+	    return mv;
+	}  
+
+	
+	
+	
+	
+	
+    //-----------------Books_Menu--------------------------	
+
 		@GetMapping("/books-menu")
 	public ModelAndView books_Menu() {
 	    List<Booksmenu> books = service.booksmenuservie();
@@ -122,6 +151,10 @@ public class LibraryController {
 	    mv.addObject("books", books);
 	    return mv;
 	}  
+		
+		
+	   //-----------------Student_List--------------------------	
+
 	
 	@GetMapping("/student_list")
 	public ModelAndView student_list() {
@@ -130,11 +163,23 @@ public class LibraryController {
 	    mv.addObject("studata", studata);
 	    return mv;
 	}  
-		
 	
+	
+    //-----------------Department_List--------------------------	
+
+		
+	@GetMapping("/department_list")
+	public ModelAndView department_list() {
+		List<Racks> rack = service.departmentservice();
+	    ModelAndView mv = new ModelAndView("Racks");
+	    mv.addObject("rack", rack);
+	    return mv;
+	}  
 
 
 
+
+    //-----------------Book_Availability--------------------------	
 
 	
 	@GetMapping("/book-availability")
@@ -142,6 +187,9 @@ public class LibraryController {
 	public String bookAvailability(@RequestParam("Book_ID") int bid) {
 	    return service.bookAvailabilityService(bid);
 	}
+	
+	
+    //-----------------Return_Book--------------------------	
 
 	@PostMapping("/return-book")
 	public ResponseEntity<String> returnBook(@ModelAttribute IssueBook ibook) {

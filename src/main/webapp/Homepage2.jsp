@@ -106,12 +106,20 @@
 
         <!-- ================= FOOTER ================= -->
         <div class="flex justify-end gap-10 px-20 pb-10 text-sm text-gray-200">
+             <a href="${pageContext.request.contextPath}/department_list" class="hover:underline">
+                View Department Details →
+            </a>
+        
             <a href="${pageContext.request.contextPath}/student_list" class="hover:underline">
                 View Students →
             </a>
             <a href="${pageContext.request.contextPath}/books-menu" class="hover:underline">
                 View Books →
             </a>
+            <a href="${pageContext.request.contextPath}/issue_book_details" class="hover:underline">
+                View Issue Books Details →
+            </a>
+            
         </div>
 
     </div>

@@ -6,13 +6,13 @@ import javax.persistence.Id;
 @Entity
 public class Racks {
 	@Id
-	private int R_ID;
+	private int Rack_ID;
 	private String Department;
-	public int getR_ID() {
-		return R_ID;
+	public int getRack_ID() {
+		return Rack_ID;
 	}
-	public void setR_ID(int r_ID) {
-		R_ID = r_ID;
+	public void setRack_ID(int rack_ID) {
+		Rack_ID = rack_ID;
 	}
 	public String getDepartment() {
 		return Department;
@@ -20,17 +20,14 @@ public class Racks {
 	public void setDepartment(String department) {
 		Department = department;
 	}
-	public Racks(int r_ID, String department) {
+	public Racks(int rack_ID, String department) {
 		super();
-		R_ID = r_ID;
+		Rack_ID = rack_ID;
 		Department = department;
 	}
 	public Racks() {
 		super();
 		// TODO Auto-generated constructor stub
 	}
-	
-	
-	
 
 }

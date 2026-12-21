@@ -153,29 +153,6 @@
                 <a href="#login" class="nav-link">RETURN BOOK</a>
                 <a href="#login" class="nav-link">AVAILABILITY</a>
 
-                <!-- STUDENTS CLICK DROPDOWN -->
-                <div class="relative">
-                    <span id="studentBtn" class="nav-link flex items-center gap-1">
-                        EMPLOYEES <span class="text-sm">▾</span>
-                    </span>
-
-                    <div id="studentMenu"
-                         class="hidden absolute left-1/2 -translate-x-1/2 mt-3
-                                bg-black/90 border border-yellow-600/50
-                                rounded-md min-w-[180px] z-50">
-
-                        <a href="AddStudentData.jsp"
-                           class="block px-4 py-2 text-sm text-[#e8d9b5] hover:bg-yellow-600/20">
-                            Add Employee
-                        </a>
-
-                        <a href="RemoveStudentData.jsp"
-                           class="block px-4 py-2 text-sm text-[#e8d9b5] hover:bg-yellow-600/20">
-                            Remove Employee
-                        </a>
-                    </div>
-                </div>
-
             </div>
         </div>
 
@@ -192,15 +169,17 @@
             <form id="loginForm" action="${pageContext.request.contextPath}/login" method="post">
 
                 <label>Email:</label>
-                <input type="text" name="Email" id="Email" required>
+                <input type="text" name="Email" id="Email" placeholder='Enter The Email ID' required>
 
                 <label>Password:</label>
-                <input type="password" name="Password" id="Password" required>
+                <input type="password" name="Password" id="Password" placeholder='Enter The Password' required>
 
                 <button type="submit">Login</button>
 
                 <div class="link-group">
                     <a href="ForwardPassword.jsp">Forgot Password</a>
+                    <a href="AddEmployee.jsp">Sign Up</a>
+                    
                 </div>
 
                 <!-- Inline Error -->
@@ -216,16 +195,17 @@
 
 
         <!-- ===== FOOTER ===== -->
-         <div class="flex justify-between px-20 pb-10 text-sm text-gray-200">
-                  <span> </span><span></span> <span></span><span></span>> 
-   
-                 <a href="${pageContext.request.contextPath}/student_list" class="hover:underline">
-                    View Students →
-                 </a>
-   
-                 <a href="${pageContext.request.contextPath}/books-menu" class="hover:underline">
-                      View Books →
-                 </a>
+        <div class="flex justify-end gap-10 px-20 pb-10 text-sm text-gray-200">
+            <a href="${pageContext.request.contextPath}/department_list" class="hover:underline">
+                View Department Details →
+            </a>
+        
+            <a href="${pageContext.request.contextPath}/student_list" class="hover:underline">
+                View Students →
+            </a>
+            <a href="${pageContext.request.contextPath}/books-menu" class="hover:underline">
+                View Books →
+            </a>
         </div>
 
     </div>

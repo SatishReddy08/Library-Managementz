@@ -50,14 +50,20 @@
         letter-spacing: 2px;
     }
 
-    table {
+    /* ===== Scrollable Table Wrapper ===== */
+    .table-wrapper {
+        max-height: 420px;          /* controls scroll height */
+        overflow-y: auto;           /* vertical scroll */
         width: 80%;
         margin: auto;
-        border-collapse: collapse;
         background: rgba(0,0,0,0.65);
         border: 1px solid rgba(218,185,122,0.5);
         border-radius: 8px;
-        overflow: hidden;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
         color: #e8d9b5;
     }
 
@@ -68,8 +74,11 @@
     }
 
     th {
-        background-color: rgba(218, 185, 122, 0.7);
+        position: sticky;           /* sticky header */
+        top: 0;
+        background-color: rgba(218, 185, 122, 0.9);
         color: #1a0f05;
+        z-index: 2;
     }
 
     tr:hover {
@@ -82,6 +91,16 @@
         text-align: center;
         padding: 15px 0;
     }
+
+    /* Scrollbar styling */
+    .table-wrapper::-webkit-scrollbar {
+        width: 8px;
+    }
+
+    .table-wrapper::-webkit-scrollbar-thumb {
+        background: rgba(218,185,122,0.6);
+        border-radius: 4px;
+    }
 </style>
 </head>
 
@@ -93,29 +112,33 @@
     <div class="relative z-10 pt-10 pb-20">
 
         <h1>📚 Library Management Books Menu</h1>
-
-        <table>
-            <tr>
-                <th>Book ID</th>
-                <th>Book Name</th>
-                <th>Rack ID</th>
-            </tr>
-
-            <% if (books.isEmpty()) { %>
-                <tr>
-                    <td colspan="3" class="no-data">No books available</td>
-                </tr>
-            <% } else { %>
-                <% for (Booksmenu book : books) { %>
+        
+        <div class="table-wrapper">
+            <table>
+                <thead>
                     <tr>
-                        <td><%= book.getBook_ID() %></td>
-                        <td><%= book.getBook_Name() %></td>
-                        <td><%= book.getRack_ID() %></td>
+                        <th>Book ID</th>
+                        <th>Book Name</th>
+                        <th>Rack ID</th>
                     </tr>
+                </thead>
+                <tbody>
+                <% if (books.isEmpty()) { %>
+                    <tr>
+                        <td colspan="3" class="no-data">No books available</td>
+                    </tr>
+                <% } else { %>
+                    <% for (Booksmenu book : books) { %>
+                        <tr>
+                            <td><%= book.getBook_ID() %></td>
+                            <td><%= book.getBook_Name() %></td>
+                            <td><%= book.getRack_ID() %></td>
+                        </tr>
+                    <% } %>
                 <% } %>
-            <% } %>
-        </table>
-
+                </tbody>
+            </table>
+        </div>
     </div>
 </div>
 </body>

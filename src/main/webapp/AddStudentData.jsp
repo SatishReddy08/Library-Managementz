@@ -1,4 +1,6 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
+<%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -22,14 +24,12 @@
         font-family: 'Playfair Display', serif;
     }
 
-    /* Dark overlay */
     .overlay {
         background: rgba(15, 5, 5, 0.6);
         position: absolute;
         inset: 0;
     }
 
-    /* Golden frame */
     .frame {
         border: 2px solid rgba(218, 185, 122, 0.6);
         position: absolute;
@@ -44,7 +44,6 @@
         margin-bottom: 20px;
     }
 
-    /* Form box */
     .form-box {
         background: rgba(0, 0, 0, 0.65);
         border: 1px solid rgba(218, 185, 122, 0.5);
@@ -100,43 +99,45 @@
 
 <div class="relative h-full w-full">
 
-    <!-- Overlay & Frame -->
     <div class="overlay"></div>
     <div class="frame"></div>
 
-    <!-- Center Content -->
     <div class="relative z-10 h-full flex items-center justify-center">
 
-        <!-- ADD STUDENT FORM -->
         <div class="form-box">
-
             <h2 class="title-font text-2xl">ADD STUDENTS</h2>
 
             <form id="AddstudentForm"
                   action="${pageContext.request.contextPath}/add_student"
                   method="post">
 
-                <label for="student_Name">Student Name:</label>
-                <input type="text" name="student_Name" id="student_Name" placeholder="Enter The Student Name" required>
+                <label>Student Name:</label>
+                <input type="text" name="student_Name" required>
 
-                <label for="email">Email:</label>
-                <input type="text" name="email" id="email" placeholder="Enter The EmailId" required>
+                <label>Email:</label>
+                <input type="email" name="email" required>
 
-                <label for="course">Course:</label>
-                <input type="text" name="course" id="course" placeholder="Enter The Course" required>
+                <label>Course:</label>
+                <input type="text" name="course" required>
 
-                <label for="year">Year:</label>
-                <input type="text" name="year" id="year" placeholder="Enter The Year" required>
+                <label>Year:</label>
+                <input type="number" name="year" required>
 
                 <button type="submit">ADD STUDENT</button>
                 <div class="error" id="errorMessage"></div>
             </form>
-
         </div>
     </div>
 </div>
 
-<!-- ================= JAVASCRIPT ================= -->
+<!-- ✅ ALERT MESSAGE FROM CONTROLLER -->
+<c:if test="${not empty msg}">
+    <script>
+        alert("${msg}");
+    </script>
+</c:if>
+
+<!-- ✅ SIMPLE CLIENT-SIDE VALIDATION -->
 <script>
     const form = document.getElementById("AddstudentForm");
     const errorMessage = document.getElementById("errorMessage");
@@ -144,14 +145,13 @@
     form.addEventListener("submit", function (e) {
         errorMessage.textContent = "";
 
-        const studentName = document.getElementById("student_Name").value.trim();
-        const email = document.getElementById("email").value.trim();
-        const course = document.getElementById("course").value.trim();
-        const year = document.getElementById("year").value.trim();
-
-        if (!studentName || !email || !course || !year) {
-            e.preventDefault();
-            errorMessage.textContent = "⚠ All fields are required.";
+        const inputs = form.querySelectorAll("input");
+        for (let input of inputs) {
+            if (!input.value.trim()) {
+                e.preventDefault();
+                errorMessage.textContent = "⚠ All fields are required.";
+                return;
+            }
         }
     });
 </script>

@@ -12,9 +12,11 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 
 import com.LibraryManagement.LibraryManagement.Model.BookItems;
+import com.LibraryManagement.LibraryManagement.Model.Books;
 import com.LibraryManagement.LibraryManagement.Model.Booksmenu;
 import com.LibraryManagement.LibraryManagement.Model.IssueBook;
 import com.LibraryManagement.LibraryManagement.Model.Login;
+import com.LibraryManagement.LibraryManagement.Model.Racks;
 import com.LibraryManagement.LibraryManagement.Model.StudentsData;
 import com.LibraryManagement.LibraryManagement.Utilities.UtilityFunctions;
 
@@ -25,6 +27,9 @@ public class LibraryManagementRepository {
 	@Autowired
 	UtilityFunctions utilities;
 	
+	
+    //-----------------Login--------------------------	
+
 	public String validloginuserrepositor(String email) {
 		String role="";
 		try {
@@ -40,7 +45,6 @@ public class LibraryManagementRepository {
               con.close();
 			
 		} catch (Exception e) {
-			// TODO Auto-generated catch block
 			e.printStackTrace();
 		}
 	
@@ -65,7 +69,6 @@ public class LibraryManagementRepository {
 			
 			con.close();
 		} catch (Exception e) {
-			// TODO Auto-generated catch block
 			e.printStackTrace();
 		}
 	
@@ -73,6 +76,10 @@ public class LibraryManagementRepository {
 		
 
 	}
+	
+	
+    //-----------------ADD_Employee--------------------------	
+
 	public boolean signinrepository(Login signinpage) {
 	    boolean status = false;
 
@@ -98,7 +105,8 @@ public class LibraryManagementRepository {
 	}
 	
 	
-	
+    //-----------------Forward_Password--------------------------	
+
 	public int forwardpasswordrepository(Login forward) {
 		int pass=0;
 		try {
@@ -118,6 +126,9 @@ public class LibraryManagementRepository {
 		
 	}
 	
+	
+    //-----------------ADD_Student--------------------------	
+
 	public int addStudentDataRepository(StudentsData studata) {
 		int data=0;
 		try {
@@ -133,11 +144,12 @@ public class LibraryManagementRepository {
 		}catch(Exception e) {
 			e.printStackTrace();
 		}
-		System.out.println(data);
 		return data;
 	}
 	
 	
+    //----------------Remove_Student--------------------------	
+
 	public int removeStudentDataRepository(StudentsData studata) {
 		int data=0;
 		try {
@@ -152,7 +164,6 @@ public class LibraryManagementRepository {
 		}catch(Exception e) {
 			e.printStackTrace();
 		}
-		System.out.println(data);
 		return data;
 	}
 
@@ -160,6 +171,7 @@ public class LibraryManagementRepository {
 	
 	
 
+    //-----------------ADD_Book--------------------------	
 
 	
 	public int getRackID(String category) {
@@ -168,7 +180,7 @@ public class LibraryManagementRepository {
 		int rackId=0;
 		try { 
 			Connection con= utilities.getConnection();
-			String query="select R_ID from Racks where Department=?";
+			String query="select Rack_ID from Racks where Department=?";
 			PreparedStatement pst=con.prepareStatement(query);
 			pst.setString(1,category);
 			ResultSet rs=pst.executeQuery();
@@ -178,10 +190,8 @@ public class LibraryManagementRepository {
 			con.close();	
 			
 		} catch (Exception e) {
-			// TODO Auto-generated catch block
 			e.printStackTrace();
 		}
-        System.out.println(rackId);
 		return rackId;
 		
 	}
@@ -202,7 +212,6 @@ public class LibraryManagementRepository {
 			con.close();
 			
 		} catch (Exception e) {
-			// TODO Auto-generated catch block
 			e.printStackTrace();
 		}
 		
@@ -210,6 +219,10 @@ public class LibraryManagementRepository {
 		return res;
 	}
 	   
+	
+	
+    //-----------------Issue_Book--------------------------	
+
 	public String getcourse(int Student_ID) {
 		String Course=null;
 		try {
@@ -228,7 +241,6 @@ public class LibraryManagementRepository {
 			con.close();
 			
 		} catch (Exception e) {
-			// TODO Auto-generated catch block
 			e.printStackTrace();
 		}
 		System.out.println(Course);
@@ -252,7 +264,6 @@ public class LibraryManagementRepository {
 			}
 			con.close();
 		} catch (Exception e) {
-			// TODO Auto-generated catch block
 			e.printStackTrace();
 		}
         return noofBooks;
@@ -274,7 +285,6 @@ public class LibraryManagementRepository {
 			}
 			con.close();
 		} catch (Exception e) {
-			// TODO Auto-generated catch block
 			e.printStackTrace();
 		}
 
@@ -294,14 +304,44 @@ public class LibraryManagementRepository {
 			con.close();
 			
 		} catch (Exception e) {
-			// TODO Auto-generated catch block
 			e.printStackTrace();
 		}
            return rus;
 		
 	}
+	
+	
+	public  List<Books> IssuebookdetailsRepocity() {
+		List<Books> list=new ArrayList<>();
+		try {
+			Connection con=utilities.getConnection();
+			Statement st=con.createStatement();
+			String query="select Book_ID,Book_Name,Student_ID from books where Student_ID is not null";
+			ResultSet rs=st.executeQuery(query);
+			while(rs.next()) {
+				Books book=new Books();
+				book.setBook_ID(rs.getInt("Book_ID"));
+				book.setBook_Name(rs.getString("Book_Name"));
+				book.setStudent_ID(rs.getInt("Student_ID"));
+				
+				list.add(book);
+				
+			}
+			con.close();
+			
+			
+		}catch(Exception e) {
+			e.printStackTrace();
+		}
+		return list;
+	}
+
+	
+	
+	//-----------------Student_List--------------------------	
+
 	public  List<StudentsData> viewStudentDataRepository() {
-		List<StudentsData> list=new ArrayList();
+		List<StudentsData> list=new ArrayList<>();
 		try {
 			Connection con=utilities.getConnection();
 			Statement st=con.createStatement();
@@ -318,7 +358,6 @@ public class LibraryManagementRepository {
 				list.add(studata);
 				
 			}
-			System.out.println("Student Data:"+list.size());
 			con.close();
 			
 			
@@ -328,6 +367,34 @@ public class LibraryManagementRepository {
 		return list;
 	}
 	
+	
+    //-----------------Department_List--------------------------	
+
+	public List<Racks> departmentrepository() {
+		List<Racks> list=new ArrayList<>();
+		try {
+			Connection con=utilities.getConnection();
+			Statement st=con.createStatement();
+			String query="select * from Racks";
+			ResultSet rs=st.executeQuery(query);
+			while(rs.next()) {
+				Racks re=new Racks();
+				re.setRack_ID(rs.getInt("Rack_ID"));
+				re.setDepartment(rs.getString("Department"));
+				
+				list.add(re);
+			}
+			con.close();
+			
+		}catch(Exception e) {
+			e.printStackTrace();
+		}
+		return list;
+	}
+
+	
+    //-----------------Books_Menu--------------------------	
+
 	public List<Booksmenu> booksmenurepository() {
 		List<Booksmenu> list=new ArrayList<>();
 		try {
@@ -344,7 +411,6 @@ public class LibraryManagementRepository {
 				
 				list.add(book);
 			}
-	        System.out.println("Books fetched from DB: " + list.size()); 
 			con.close();
 			
 		}catch(Exception e) {
@@ -352,6 +418,11 @@ public class LibraryManagementRepository {
 		}
 		return list;
 	}
+	
+	
+	
+	
+    //-----------------Book_Availability--------------------------	
 	
 	public boolean bookAvailabilityRepository(int bid) {
 		boolean flag=false;
@@ -367,15 +438,14 @@ public class LibraryManagementRepository {
 			}
 			con.close();
 		} catch (Exception e) {
-			// TODO Auto-generated catch block
 			e.printStackTrace();
 		}
 		return flag;
 
 	}
 	
-	
-	
+    //-----------------Return_Book--------------------------	
+
 	public int getnoOfDaysSinceIssued(int bid) {
 		int noOfDaysSinceIssued=0;
 		try {
@@ -412,7 +482,6 @@ public class LibraryManagementRepository {
 			}
 			con.close();
 		} catch (Exception e) {
-			// TODO Auto-generated catch block
 			e.printStackTrace();
 		}
 
@@ -420,7 +489,7 @@ public class LibraryManagementRepository {
 	}
 	
 	
-	
+
 	public int ReturnBookRepository(int bid) {
 		int res=0;
 		try {
@@ -434,7 +503,6 @@ public class LibraryManagementRepository {
 			
 			
 		} catch (Exception e) {
-			// TODO Auto-generated catch block
 			e.printStackTrace();
 		}
        return res;

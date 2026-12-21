@@ -130,7 +130,7 @@
 
                 <div class="link-group">
                     <a href="ForwardPassword.jsp">Forgot Password</a>
-                    <a href="Signup.jsp">Sign Up</a>
+                    <a href="AddEmployee.jsp">Sign Up</a>
                 </div>
 
                 <!-- Inline Error -->
